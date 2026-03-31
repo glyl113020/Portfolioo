@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Your Name — Data Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080b10;
+  --bg2: #0d1117;
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --faint: #374151;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --serif: 'Syne', sans-serif;
+  --sans: 'Inter', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.7;font-weight:300;overflow-x:hidden;}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:52px;background:rgba(8,11,16,0.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-loc{font-size:12px;color:var(--muted);letter-spacing:.5px;display:flex;align-items:center;gap:6px;}
+.nav-loc span{color:var(--accent);font-size:10px;}
+.nav-center{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:30px;padding:4px 6px;}
+.nav-center a{text-decoration:none;font-size:13px;font-weight:400;color:var(--muted);padding:5px 14px;border-radius:20px;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.nav-center a svg{width:13px;height:13px;opacity:.6;}
+.nav-center a.active,.nav-center a:hover{background:rgba(255,255,255,0.08);color:var(--text);}
+.nav-time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+/* LAYOUT */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:220px 1fr;min-height:100vh;padding-top:52px;}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:52px;height:calc(100vh - 52px);padding:48px 32px;display:flex;flex-direction:column;border-right:1px solid var(--border);overflow:hidden;}
+.avatar-wrap{width:88px;height:88px;border-radius:50%;border:2px solid var(--border);overflow:hidden;margin-bottom:18px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:32px;}
+.sidebar-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.sidebar-role{font-size:11px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;}
+.sidebar-loc{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-bottom:28px;}
+.sidebar-loc svg{width:13px;height:13px;flex-shrink:0;}
+.side-nav{flex:1;display:flex;flex-direction:column;gap:2px;}
+.side-nav a{text-decoration:none;font-size:13px;color:var(--muted);padding:7px 10px;border-radius:6px;transition:all .2s;display:flex;align-items:center;gap:8px;position:relative;}
+.side-nav a::before{content:'';width:2px;height:0;background:var(--accent);border-radius:2px;position:absolute;left:0;top:50%;transform:translateY(-50%);transition:height .2s;}
+.side-nav a:hover,.side-nav a.active{color:var(--text);background:var(--surface);}
+.side-nav a:hover::before,.side-nav a.active::before{height:60%;}
+.sidebar-social{display:flex;gap:8px;margin-top:32px;}
+.social-btn{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--surface);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--muted);font-size:11px;font-weight:600;transition:all .2s;}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* MAIN */
+main{padding:60px 64px;max-width:860px;}
+section{margin-bottom:96px;}
+.section-eyebrow{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+h1{font-family:var(--serif);font-size:clamp(52px,6vw,80px);font-weight:800;line-height:1.0;color:#fff;margin-bottom:16px;letter-spacing:-1px;}
+h1 em{color:var(--accent);font-style:normal;}
+h2{font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:700;color:#fff;margin-bottom:36px;letter-spacing:-.5px;}
+
+/* BUTTONS */
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#000;font-size:13px;font-weight:600;padding:10px 20px;border-radius:8px;text-decoration:none;transition:all .2s;letter-spacing:.2px;}
+.btn-cta:hover{background:#7dd3fc;}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:400;padding:10px 20px;border-radius:8px;text-decoration:none;background:var(--surface);transition:all .2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:var(--text);}
+
+/* SOCIAL PILLS */
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.social-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:400;padding:6px 14px;border-radius:20px;text-decoration:none;transition:all .2s;}
+.social-pill:hover{border-color:var(--accent);color:var(--accent);}
+.social-pill svg{width:13px;height:13px;}
+.hero-bio{font-size:15.5px;color:#9ca3af;line-height:1.75;max-width:560px;}
+
+/* EXPERIENCE */
+.exp-item{padding:28px 0;border-top:1px solid var(--border);}
+.exp-item:last-child{border-bottom:1px solid var(--border);}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.exp-org{font-family:var(--serif);font-size:20px;font-weight:700;color:#fff;}
+.exp-date{font-size:12px;color:var(--muted);white-space:nowrap;margin-top:4px;}
+.exp-title{font-size:13px;color:var(--accent);margin-bottom:12px;letter-spacing:.3px;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.exp-bullets li{font-size:13.5px;color:#9ca3af;padding-left:18px;position:relative;}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px;top:3px;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;transition:border-color .2s;}
+.skill-card:hover{border-color:rgba(56,189,248,.3);}
+.skill-card-title{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{font-size:12px;color:#9ca3af;background:rgba(255,255,255,.05);border:1px solid var(--faint);padding:3px 10px;border-radius:4px;}
+
+/* PROJECTS */
+.projects-list{display:flex;flex-direction:column;}
+.proj-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:24px 0;border-top:1px solid var(--border);}
+.proj-row:last-child{border-bottom:1px solid var(--border);}
+.proj-num{font-family:var(--serif);font-size:11px;color:var(--faint);margin-bottom:4px;}
+.proj-name{font-family:var(--serif);font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;}
+.proj-desc{font-size:13px;color:#6b7280;line-height:1.55;}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.proj-link{font-size:12px;font-weight:500;color:var(--accent);text-decoration:none;white-space:nowrap;opacity:.7;transition:opacity .2s;border:1px solid rgba(56,189,248,.2);padding:6px 12px;border-radius:6px;}
+.proj-link:hover{opacity:1;background:rgba(56,189,248,.06);}
+
+/* WORK SAMPLES */
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.work-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s;}
+.work-card:hover{border-color:rgba(129,140,248,.4);transform:translateY(-2px);}
+.work-thumb{height:120px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:32px;}
+.work-body{padding:16px;}
+.work-type{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.work-title{font-family:var(--serif);font-size:16px;font-weight:600;color:#fff;margin-bottom:6px;}
+.work-desc{font-size:12.5px;color:#6b7280;line-height:1.5;}
+.work-link{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:12px;font-weight:500;color:var(--accent2);text-decoration:none;}
+
+/* CONTACT */
+.contact-cards{display:flex;flex-direction:column;gap:10px;max-width:480px;}
+.contact-row{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--border);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--text);transition:border-color .2s,background .2s;}
+.contact-row:hover{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.04);}
+.c-icon{width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.c-label{flex:1;}
+.c-title{font-size:13.5px;font-weight:500;color:var(--text);}
+.c-sub{font-size:12px;color:var(--muted);margin-top:1px;}
+.c-arrow{font-size:14px;color:var(--faint);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:24px 64px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);position:relative;z-index:1;}
+footer a{color:var(--muted);text-decoration:none;}
+footer a:hover{color:var(--accent);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeUp .6s ease both;}
+.fade-in:nth-child(2){animation-delay:.1s;}
+.fade-in:nth-child(3){animation-delay:.2s;}
+.fade-in:nth-child(4){animation-delay:.3s;}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr;}
+  .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--border);padding:24px;}
+  main{padding:40px 24px;}
+  nav{padding:0 20px;}
+  .nav-center{display:none;}
+  footer{padding:24px;}
+  .proj-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- TOP NAV -->
+<nav>
+  <div class="nav-loc"><span>◆</span> Asia / Philippines</div>
+  <div class="nav-center">
+    <a href="#intro" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>About
+    </a>
+    <a href="#experience">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Experience
+    </a>
+    <a href="#skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Skills
+    </a>
+    <a href="#projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Projects
+    </a>
+    <a href="#work">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>Work
+    </a>
+    <a href="#contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact
+    </a>
+  </div>
+  <div class="nav-time" id="clock">--:--:--</div>
+</nav>
+
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar-wrap">👤</div>
+    <div class="sidebar-name">Your Name</div>
+    <div class="sidebar-role">Data Analyst · Architect</div>
+    <div class="sidebar-loc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Cauayan, Cagayan Valley
+    </div>
+    <nav class="side-nav">
+      <a href="#intro" class="active">Introduction</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Technical Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#work">Work Samples</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="sidebar-social">
+      <a href="https://github.com/yourusername" target="_blank" class="social-btn" title="GitHub">GH</a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-btn" title="LinkedIn">in</a>
+      <a href="mailto:your.email@gmail.com" class="social-btn" title="Gmail">@</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- INTRO -->
+    <section id="intro">
+      <div class="cta-row fade-in">
+        <a href="mailto:your.email@gmail.com" class="btn-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Get in touch →
+        </a>
+        <a href="https://github.com/yourusername" target="_blank" class="btn-ghost">View GitHub ↗</a>
+      </div>
+
+      <h1 class="fade-in">Your<br/><em>Name.</em></h1>
+
+      <div class="social-row fade-in">
+        <a href="https://github.com/yourusername" target="_blank" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:your.email@gmail.com" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Gmail
+        </a>
+      </div>
+
+      <p class="hero-bio fade-in">
+        A Management Trainee based in Cagayan Valley, Philippines — specializing in data analysis, database systems, and data architecture. I turn messy data into clean systems and clear insights, bridging the gap between raw information and real decisions.
+      </p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-eyebrow">Experience</div>
+      <h2>Work Experience</h2>
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-org">Your Company / Organization</div>
+          <div class="exp-date">2024 – Present</div>
+        </div>
+        <div class="exp-title">Management Trainee — Data Analyst / Database Specialist</div>
+        <ul class="exp-bullets">
+          <li>Assisted in designing and maintaining relational databases supporting internal operations.</li>
+          <li>Built dashboards and reports in Power BI to surface KPIs for management review.</li>
+          <li>Wrote and optimized SQL queries for data extraction, cleaning, and transformation tasks.</li>
+          <li>Contributed to data architecture planning for a centralized reporting system.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-org">Academic / Internship</div>
+          <div class="exp-date">2022 – 2024</div>
+        </div>
+        <div class="exp-title">Data Architecture Trainee / Database Specialist Intern</div>
+        <ul class="exp-bullets">
+          <li>Designed normalized database schemas and ERDs for academic and practicum projects.</li>
+          <li>Developed Python scripts for exploratory data analysis and visualization.</li>
+          <li>Documented data pipelines and produced technical reports for non-technical audiences.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-eyebrow">Technical Skills</div>
+      <h2>Tools & Technologies</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-title">Data Analysis</div>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Excel</span><span class="tag">Statistics</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Databases</div>
+          <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">ERD Design</span><span class="tag">Normalization</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Visualization</div>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Architecture</div>
+          <div class="tags"><span class="tag">Data Modeling</span><span class="tag">ETL Pipelines</span><span class="tag">Data Warehousing</span><span class="tag">Schema Design</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Dev Tools</div>
+          <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">VS Code</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Soft Skills</div>
+          <div class="tags"><span class="tag">Data Storytelling</span><span class="tag">Documentation</span><span class="tag">Reporting</span><span class="tag">Problem Solving</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-eyebrow">Projects</div>
+      <h2>Selected Work</h2>
+      <div class="projects-list">
+        <div class="proj-row">
+          <div>
+            <div class="proj-num">01</div>
+            <div class="proj-name">Sales Analytics Dashboard</div>
+            <div class="proj-desc">End-to-end pipeline from raw CSV data to an interactive Power BI dashboard tracking monthly revenue, product KPIs, and regional performance.</div>
+            <div class="proj-tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Python</span></div>
+          </div>
+          <a href="https://github.com/yourusername/project-1" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+        <div class="proj-row">
+          <div>
+            <div class="proj-num">02</div>
+            <div class="proj-name">Inventory Database System</div>
+            <div class="proj-desc">Normalized relational database for small business inventory. Includes ERD, SQL schema, stored procedures, and full documentation.</div>
+            <div class="proj-tags"><span class="tag">MySQL</span><span class="tag">ERD</span><span class="tag">Normalization</span></div>
+          </div>
+          <a href="https://github.com/yourusername/project-2" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+        <div class="proj-row">
+          <div>
+            <div class="proj-num">03</div>
+            <div class="proj-name">Customer Segmentation Analysis</div>
+            <div class="proj-desc">Python-based clustering analysis on customer transaction data. Segments by behavior and presents visual findings for stakeholders.</div>
+            <div class="proj-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div>
+          </div>
+          <a href="https://github.com/yourusername/project-3" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+        <div class="proj-row">
+          <div>
+            <div class="proj-num">04</div>
+            <div class="proj-name">ETL Pipeline Prototype</div>
+            <div class="proj-desc">Lightweight ETL process extracting data from multiple sources, applying transformations, and loading into a structured warehouse schema.</div>
+            <div class="proj-tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">ETL</span></div>
+          </div>
+          <a href="https://github.com/yourusername/project-4" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK SAMPLES -->
+    <section id="work">
+      <div class="section-eyebrow">Work Samples</div>
+      <h2>Portfolio Pieces</h2>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-thumb">📊</div>
+          <div class="work-body">
+            <div class="work-type">Dashboard</div>
+            <div class="work-title">Monthly Sales Report</div>
+            <div class="work-desc">Power BI dashboard tracking revenue, product trends, and regional KPIs.</div>
+            <a href="#" class="work-link">View Sample ↗</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">🗃️</div>
+          <div class="work-body">
+            <div class="work-type">Database Schema</div>
+            <div class="work-title">E-Commerce ERD</div>
+            <div class="work-desc">Fully normalized ER diagram and SQL schema for an e-commerce system.</div>
+            <a href="#" class="work-link">View Sample ↗</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">🐍</div>
+          <div class="work-body">
+            <div class="work-type">Python Notebook</div>
+            <div class="work-title">Exploratory Data Analysis</div>
+            <div class="work-desc">Jupyter walkthrough of a real dataset — cleaning, profiling, and visualizing insights.</div>
+            <a href="#" class="work-link">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">📝</div>
+          <div class="work-body">
+            <div class="work-type">Report</div>
+            <div class="work-title">Data Architecture Proposal</div>
+            <div class="work-desc">Infrastructure proposal recommending tools, schema design, and migration roadmap.</div>
+            <a href="#" class="work-link">View PDF ↗</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">📈</div>
+          <div class="work-body">
+            <div class="work-type">Visualization</div>
+            <div class="work-title">Survey Results Analysis</div>
+            <div class="work-desc">Tableau visual summary designed for non-technical stakeholder presentations.</div>
+            <a href="#" class="work-link">View Sample ↗</a>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-thumb">🔍</div>
+          <div class="work-body">
+            <div class="work-type">SQL Library</div>
+            <div class="work-title">Query Collection</div>
+            <div class="work-desc">Reusable SQL patterns — aggregations, window functions, CTEs, and tuned queries.</div>
+            <a href="#" class="work-link">View on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-eyebrow">Contact</div>
+      <h2>Let's connect.</h2>
+      <p style="color:#6b7280;font-size:15px;margin-bottom:32px;max-width:480px;">Open to opportunities, collaborations, and conversations about data. Reach out through any channel below.</p>
+      <div class="contact-cards">
+        <a href="mailto:your.email@gmail.com" class="contact-row">
+          <div class="c-icon">✉</div>
+          <div class="c-label"><div class="c-title">Gmail</div><div class="c-sub">your.email@gmail.com</div></div>
+          <span class="c-arrow">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-row">
+          <div class="c-icon">in</div>
+          <div class="c-label"><div class="c-title">LinkedIn</div><div class="c-sub">linkedin.com/in/yourprofile</div></div>
+          <span class="c-arrow">↗</span>
+        </a>
+        <a href="https://github.com/yourusername" target="_blank" class="contact-row">
+          <div class="c-icon">GH</div>
+          <div class="c-label"><div class="c-title">GitHub</div><div class="c-sub">github.com/yourusername</div></div>
+          <span class="c-arrow">↗</span>
+        </a>
+        <div class="contact-row" style="cursor:default;">
+          <div class="c-icon">📍</div>
+          <div class="c-label"><div class="c-title">Location</div><div class="c-sub">Cauayan, Cagayan Valley, Philippines</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span>© 2026 Your Name — Built with HTML & GitHub Pages</span>
+  <span><a href="https://github.com/yourusername" target="_blank">GitHub</a> · <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a></span>
+</footer>
+
+<script>
+// Live clock (Philippines time)
+function tick(){
+  const t = new Date().toLocaleTimeString('en-US',{hour12:false,timeZone:'Asia/Manila'});
+  document.getElementById('clock').textContent = t;
+}
+tick(); setInterval(tick,1000);
+
+// Animated starfield
+(function(){
+  const c = document.getElementById('stars');
+  const ctx = c.getContext('2d');
+  let stars=[];
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  function init(){
+    stars=[];
+    for(let i=0;i<180;i++){
+      stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3,a:Math.random(),s:0.001+Math.random()*0.003});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      s.a+=s.s;
+      const alpha=0.1+Math.abs(Math.sin(s.a))*0.5;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(180,210,255,${alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();init();draw();
+  window.addEventListener('resize',()=>{resize();init();});
+})();
+
+// Scroll-based nav highlight
+const sections=document.querySelectorAll('section[id]');
+const allLinks=document.querySelectorAll('.side-nav a, .nav-center a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});
+  allLinks.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href').replace('#','')=== cur);
+  });
+});
+</script>
+</body>
+</html>
